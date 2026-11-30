@@ -119,7 +119,7 @@ public class DinoSC : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.W) && isGrounded == true)
         {
-            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
         }
     }
@@ -136,7 +136,7 @@ public class DinoSC : MonoBehaviour
         for (int i = 0; i < 10; i++)
         {
             //gameObject.transform.position += Vector3.right * Time.deltaTime * moveSpd;
-            rb.velocity = new Vector2(moveSpd, rb.velocity.y);
+            rb.linearVelocity = new Vector2(moveSpd, rb.linearVelocity.y);
         }
     }
     public void CharBackwardConsole()
@@ -144,7 +144,7 @@ public class DinoSC : MonoBehaviour
         for (int i = 0; i < 10; i++)
         {
             //gameObject.transform.position += Vector3.left * Time.deltaTime * moveSpd;
-            rb.velocity = new Vector2(-moveSpd, rb.velocity.y);
+            rb.linearVelocity = new Vector2(-moveSpd, rb.linearVelocity.y);
         }
     }
     public void CharJumpConsole()
@@ -155,7 +155,7 @@ public class DinoSC : MonoBehaviour
         {
             for(int i = 0; i< 10; i++)
             {
-                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 isGrounded = false;
             }
         }

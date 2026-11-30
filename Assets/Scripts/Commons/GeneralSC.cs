@@ -25,6 +25,7 @@ public class GeneralSC : Singleton<GeneralSC>
     [HideInInspector] HomeSC menuCtr;
     [HideInInspector] ChallengeSC challengeCtr;
     [SerializeField] AdsMN adsMn;
+    [SerializeField] GameObject updateNotifyPnl;
 
     public bool isLoadByInit;
     public int deviceMode;
@@ -184,5 +185,17 @@ public class GeneralSC : Singleton<GeneralSC>
     private void ShowRatePnl()
     {
         ratePnl.gameObject.SetActive(true);
+    }
+     public void OnShowNotify()
+    {
+        updateNotifyPnl.gameObject.SetActive(true);
+    }
+    public void OnGoesToStore()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.TerraInAction");
+        }
+        else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
     }
 }
