@@ -9,7 +9,7 @@ public class ChallengeSC : MonoBehaviour
     //Score from this game mode not contribue to data score/coin
     [HideInInspector] GeneralSC genctr;
     [HideInInspector] DataSC data;
-    [SerializeField] Text pScoreChallenge, pSurviveChallenge;
+    [SerializeField] Text pScoreChallenge, pSurviveChallenge, curAmmoTxt;
     [SerializeField] Text objective01Txt, objective02Txt, objective03Txt, rewardTxt;
     [SerializeField] GameObject startPanel, winPanel;
     [SerializeField] GameObject spawnerGroup, ground, moutainBG, biomeBG;
@@ -423,5 +423,17 @@ public class ChallengeSC : MonoBehaviour
         genctr.ShowgameOver(true);
         CancelInvoke(nameof(AddChallengeScore));
         CancelInvoke(nameof(AddChallenegSurviveTime));
+    }
+    public void UpdateCurAmmo(int value)
+    {
+        //curAmmoTxt.text = curPlayer.bulletAmmount.ToString();
+        if (value == -1)
+        {
+            curAmmoTxt.text = "RELOADING";
+        }
+        else
+        {
+            curAmmoTxt.text = value.ToString();
+        }
     }
 }

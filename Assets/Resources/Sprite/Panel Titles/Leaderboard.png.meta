@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7ef657dbb8a97414cad420ea622170db
+guid: 820d3f59691661f48996f66030c38610
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4878084718113226214
-    second: MoreGame_0
+      213: -7682768027033976039
+    second: Leaderboard_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,12 +126,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MoreGame_0
+      name: Leaderboard_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 512
+        width: 595
         height: 127
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a1289984bcf8d4cb0800000000000000
-      internalID: -4878084718113226214
+      spriteID: 91349e83f23516590800000000000000
+      internalID: -7682768027033976039
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      MoreGame_0: -4878084718113226214
+      Leaderboard_0: -7682768027033976039
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

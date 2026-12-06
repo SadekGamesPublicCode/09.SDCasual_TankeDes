@@ -11,7 +11,8 @@ public class DinoSC : MonoBehaviour
     [HideInInspector] internal ChallengeSC challengectr;
     [HideInInspector] internal Rigidbody2D rb;
     [SerializeField] internal PBullet bullet;
-    internal int bulletAmmount, bulletAmmountOrigin;
+    internal int bulletAmmountOrigin;
+    internal int bulletAmmount;
     internal bool isGrounded, isAllowAbility, isAllowFire;
     internal float jumpForce = 7f;
     internal float moveSpd = 3f;
@@ -26,6 +27,13 @@ public class DinoSC : MonoBehaviour
     {
         SettingStart();
         gameplayCtr.UpdateHPBar(0, 0);
+        if (genCtr.gameMode == 1) 
+        {
+            gameplayCtr.UpdateCurAmmo(bulletAmmountOrigin);
+        }else if(genCtr.gameMode == 2)
+        {
+            challengectr.UpdateCurAmmo(bulletAmmountOrigin);
+        }
     }
     void Update()
     {

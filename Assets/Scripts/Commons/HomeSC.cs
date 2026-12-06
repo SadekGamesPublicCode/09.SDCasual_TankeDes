@@ -7,28 +7,30 @@ public class HomeSC : MonoBehaviour
 {
     [HideInInspector] GeneralSC genControl;
     [HideInInspector] DataSC data;
-    [HideInInspector] ShopSC shop;
-    [HideInInspector] PatrolSC patrol;
-    [HideInInspector] LeaderSC leader;
-    [SerializeField] List<GameObject> cloudList = new List<GameObject>();
-    [SerializeField] Text pNameTxt, overalScoreTxt,maxLevlTxt;
+    [SerializeField] ShopSC shop;
+    [SerializeField] PatrolSC patrol;
+    [SerializeField] LeaderSC leader;
+    [SerializeField] GameObject promotionPnl, achievementPnl;
+    [SerializeField] Text overalScoreTxt,maxLevlTxt;
     public int totalScore, maxLvl;
     private void Awake()
     {
         genControl = GameObject.Find("GenGameControlMN").GetComponent<GeneralSC>();
-        shop = GameObject.Find("PNL_Shop").GetComponent<ShopSC>();
-        patrol = GameObject.Find("PNL_Patrol").GetComponent<PatrolSC>();
-        leader = GameObject.Find("PNL_Leader").GetComponent<LeaderSC>();
         data = GameObject.Find("OBJ_Data").GetComponent<DataSC>();
-
-        shop.gameObject.SetActive(false);
-        patrol.gameObject.SetActive(false);
-        leader.gameObject.SetActive(false);
     }
     void Start()
     {
         genControl.AssistGameplayElements(1);
         UpdateUI();
+        OnHideAllPanels();
+    }
+    private void OnHideAllPanels()
+    {
+        shop.gameObject.SetActive(false);
+        patrol.gameObject.SetActive(false);
+        leader.gameObject.SetActive(false);
+        promotionPnl.gameObject.SetActive(false);
+        achievementPnl.gameObject.SetActive(false);
     }
 
     #region Scene redirect
@@ -38,7 +40,6 @@ public class HomeSC : MonoBehaviour
 
     public void UpdateUI()
     {
-        pNameTxt.text = data.pName;
         totalScore = data.pTotalScore;
         maxLvl = data.pHighLv;
 
